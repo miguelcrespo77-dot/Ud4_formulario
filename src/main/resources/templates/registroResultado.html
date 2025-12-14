@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuario Registrado</title>
+</head>
+<body>
+    <h2>Usuario registrado correctamente</h2>
+
+    <p><strong>Nombre:</strong><span th:text="${usuario.nombre}"></span></p>
+    <p><strong>Email:</strong><span th:text="${usuario.email}"></span></p>
+    <p><strong>Fecha de Nacimiento:</strong><span th:text="${usuario.fechaNacimiento}"></span></p>
+    <p><strong>Género:</strong><span th:text="${usuario.genero}"></span></p>
+    <p><strong>Estado Civil:</strong><span th:text="${usuario.estadoCivil}"></span></p>
+    <p><strong>Curso:</strong><span th:text="${usuario.cursoNombre}"></span></p>
+    <p><strong>Acepta condiciones:</strong><span th:text="${usuario.acepto}"></span></p>
+
+    <br/>
+
+    <a th:href="@{/registro}">Volver al formulario</a>
+    <br/>
+    <a th:href="@{/usuarios}">Ver todos los usuarios</a>
+</body>
+</html>

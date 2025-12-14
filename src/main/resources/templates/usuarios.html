@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios Registrados</title>
+</head>
+<body>
+    <h2>Lista de Usuarios Registrados</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Fecha de Nacimiento</th>
+                <th>Género</th>
+                <th>Estado Civil</th>
+                <th>Curso</th>
+                <th>Acepta condiciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="usuario : ${usuarios}">
+                <td th:text="${usuario.nombre}"></td>
+                <td th:text="${usuario.email}"></td>
+                <td th:text="${usuario.fechaNacimiento}"></td>
+                <td th:text="${usuario.genero}"></td>
+                <td th:text="${usuario.estadoCivil}"></td>
+                <td th:text="${usuario.cursoNombre}"></td>
+                <td th:text="${usuario.acepto}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br/>
+
+    <p><a th:href="@{/registro}">Registrar otro usuario</a></p>
+    <a th:href="@{/}">Volver al inicio</a>
+</body>
+</html>
