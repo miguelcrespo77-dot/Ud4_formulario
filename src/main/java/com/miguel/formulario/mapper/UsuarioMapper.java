@@ -8,6 +8,7 @@ public class UsuarioMapper {
     public static Usuario toUsuario(RegistroUsuarioForm form, Curso curso) {
         Usuario usuario = new Usuario();
 
+        usuario.setId(form.getId());
         usuario.setNombre(form.getNombre());
         usuario.setEmail(form.getEmail());
         usuario.setPassword(form.getPassword());

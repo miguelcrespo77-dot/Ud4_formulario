@@ -8,6 +8,8 @@
     <h2>Formulario de Registro</h2>
 
     <form th:action="@{/registro}" th:object="${usuario}" method="post">
+        <!--campo oculto para el ID(edicion)-->
+        <input type="hidden" th:field="*{id}" />
 
         <!--Caja de texto-->
         <label>Nombre:

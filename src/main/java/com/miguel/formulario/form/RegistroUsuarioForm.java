@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import com.miguel.formulario.model.EstadoCivil;
 
 public class RegistroUsuarioForm {
+    private Long id;
     private String nombre;
     private String email;
     private String password;
@@ -20,9 +21,7 @@ public class RegistroUsuarioForm {
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
-    public String getEmail() {
-        return email;
-    }
+    public String getEmail() { return email; }
     public void setEmail(String email) {
         this.email = email;
     }
@@ -60,5 +59,6 @@ public class RegistroUsuarioForm {
     public void setAcepto(boolean acepto) {
         this.acepto = acepto;
     }
-
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 }

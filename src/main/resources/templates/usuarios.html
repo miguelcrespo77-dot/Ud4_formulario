@@ -28,6 +28,10 @@
                 <td th:text="${usuario.estadoCivil}"></td>
                 <td th:text="${usuario.cursoNombre}"></td>
                 <td th:text="${usuario.acepto}"></td>
+                <!--INCORPORAMOS UN ENLACE EN LA TABLA PARA EDITAR EL USUARIO-->
+                <td>
+                    <a th:href="@{/editar/{id} (id=${usuario.id})}">Editar</a>
+                </td>
             </tr>
         </tbody>
     </table>
