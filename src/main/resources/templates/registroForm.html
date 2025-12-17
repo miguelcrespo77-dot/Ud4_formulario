@@ -8,39 +8,66 @@
     <h2>Formulario de Registro</h2>
 
     <form th:action="@{/registro}" th:object="${usuario}" method="post">
+
+        <style>
+            .cssError {
+                background-color: #ffcccc;
+            }
+        </style>
         <!--campo oculto para el ID(edicion)-->
         <input type="hidden" th:field="*{id}" />
 
         <!--Caja de texto-->
-        <label>Nombre:
-            <input type="text" th:field="*{nombre}" />
-        </label><br/>
+        <div th:classappend="${#fields.hasErrors('nombre')} ? 'cssError'">
+            <label>Nombre:
+                <input type="text" th:field="*{nombre}" />
+                <span th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}" class="cssError"></span>
+            </label>
+        </div>
 
-        <label>Email:
-            <input type="email" th:field="*{email}" />
-        </label><br/>
+        <div th:classappend="${#fields.hasErrors('email')} ? 'cssError'">
+            <label>Email:
+                <input type="text" th:field="*{email}" />
+                <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="cssError"></span>
+            </label>
+        </div>
 
-        <label>Password:
-            <input type="password" th:field="*{password}" />
-        </label><br/>
+        <div th:classappend="${#fields.hasErrors('password')} ? 'cssError'">
+            <label>Password:
+                <input type="text" th:field="*{password}" />
+                <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="cssError"></span>
+            </label>
+        </div>
 
-        <label>Fecha de nacimiento:
-            <input type="date" th:field="*{fechaNacimiento}" />
-        </label><br/>
+        <div th:classappend="${#fields.hasErrors('fechaNacimiento')} ? 'cssError'">
+            <label>Fecha de nacimiento:
+                <input type="date" th:field="*{fechaNacimiento}" />
+                <span th:if="${#fields.hasErrors('fechaNacimiento')}" th:errors="*{fechaNacimiento}" class="cssError"></span>
+            </label>
+        </div>
 
         <!--CheckBox-->
+        <div th:classappend="${#fields.hasErrors('acepto')} ? 'cssError'">
         <label>
             Acepto los terminos y condiciones:
             <input type="checkbox" th:field="*{acepto}" />
-        </label><br/>
+            <span th:if="${#fields.hasErrors('acepto')}" th:errors="*{acepto}" class="cssError"></span>
+        </label>
+        </div>
 
         <!--RadioButton:Estado Civil-->
+        <div th:if="${#fields.hasErrors('estadoCivil')}">
+            <span th:errors="*{estadoCivil}" class="cssError"></span>
+        </div>
         <p>Estado civil:</p>
             <div th:each="ec : ${T(com.miguel.formulario.model.EstadoCivil).values()}">
                 <input type="radio" th:field="*{estadoCivil}" th:value="${ec}" th:text="${ec}" />
         </div><br/>
 
         <!--RadioButton:Genero-->
+        <div th:if="${#fields.hasErrors('genero')}">
+            <span th:errors="*{genero}" class="cssError"></span>
+        </div>
         <p>Género:</p>
             <label><input type="radio" th:field="*{genero}" value="Masculino" />Masculino</label>
             <label><input type="radio" th:field="*{genero}" value="Femenino" />Femenino</label>
@@ -48,16 +75,20 @@
         <br/><br/>
 
         <!--Lista desplegable-->
+        <div th:if="${#fields.hasErrors('cursoId')}">
+            <span th:errors="*{cursoId}" class="cssError"></span>
+        </div>
         <label>Curso:
             <select th:field="*{cursoId}">
                 <option value="">Seleccione un curso</option>
                 <option th:each="c : ${listaCursos}" th:value="${c.id}" th:text="${c.nombre}"></option>
             </select>
-        </label><br/><br/>
+        </label>
+        <br/><br/>
 
         <button type="submit">Registrar</button>
     </form>
-
+    <br/>
     <a th:href="@{/usuarios}">Ver todos los registrados</a>
     <br/>
     <a th:href="@{/}">Volver al inicio</a>

@@ -2,9 +2,11 @@ package com.miguel.formulario.controller;
 
 import java.util.List;
 
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,6 +17,9 @@ import com.miguel.formulario.mapper.UsuarioMapper;
 import com.miguel.formulario.model.Curso;
 import com.miguel.formulario.model.Usuario;
 import com.miguel.formulario.service.UsuarioService;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import javax.naming.Binding;
 
 @Controller
 public class UsuarioController {
@@ -39,7 +44,15 @@ public class UsuarioController {
     }
 
     @PostMapping("/registro")
-    public String procesarFormulario(@ModelAttribute RegistroUsuarioForm registroForm, Model model) {
+    public String procesarFormulario(@Valid @ModelAttribute("usuario") RegistroUsuarioForm registroForm,
+                                     BindingResult bindingResult, Model model,
+                                     RedirectAttributes redirectAttributes) {
+        //COMPROBAMOS SI HAY ERRORES DE VALIDACION
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("listaCursos", usuarioService.obtenerCursos());
+            return "registroForm";
+        }
+
         Curso curso=usuarioService.obtenerCursoPorId(registroForm.getCursoId());
         Usuario usuario=UsuarioMapper.toUsuario(registroForm,curso); //NEED EXPLICACION
         usuarioService.guardar(usuario);
