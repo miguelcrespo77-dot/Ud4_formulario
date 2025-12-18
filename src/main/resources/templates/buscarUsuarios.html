@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Busqueda</title>
+</head>
+<body>
+<!--CREAMOS UN FORMULARIO DONDE REALIZAR LA BUSQUEDA-->
+<form method="GET" th:action="@{/usuarios/buscar}" th:object="${filtro}">
+    <label>Nombre:</label>
+    <input type="text" th:field="*{nombre}" />
+
+    <label>Email:</label>
+    <input type="text" th:field="*{email}" />
+
+    <label>Curso:</label>
+    <select th:field="*{cursoId}">
+        <option value="">---Todos los cursos---</option>
+        <option th:each="c : ${listaCursos}" th:value="${c.id}" th:text="${c.nombre}"></option>
+
+    </select>
+
+    <button type="submit">Buscar</button>
+
+</form>
+
+<hr/>
+
+<h3>Resultados</h3>
+
+<table th:if="${resultados != null and !resultados.isEmpty()}">
+    <tr th:each="usuario : ${resultados}">
+        <td th:text="${usuario.nombre}"></td>
+        <td th:text="${usuario.email}"></td>
+    </tr>
+</table>
+
+<p th:if="${resultados == null or resultados.isEmpty()}">No se encontraron resultados</p>
+<br/>
+<a th:href="@{/}">Volver al inicio</a>
+</body>
+</html>
