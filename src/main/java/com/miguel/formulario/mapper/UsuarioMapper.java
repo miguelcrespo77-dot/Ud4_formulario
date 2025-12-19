@@ -18,6 +18,10 @@ public class UsuarioMapper {
         usuario.setCursoId(form.getCursoId());
         usuario.setCursoNombre(curso != null ? curso.getNombre() : "No asignado");
         usuario.setAcepto(form.isAcepto());
+        usuario.setFotoNombre(
+                form.getFoto() != null && !form.getFoto().getOriginalFilename().isEmpty()
+                ? form.getFoto().getOriginalFilename() : null
+        );
 
         return usuario;
     }

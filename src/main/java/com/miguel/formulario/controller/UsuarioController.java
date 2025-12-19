@@ -3,21 +3,22 @@ package com.miguel.formulario.controller;
 import java.util.List;
 
 import com.miguel.formulario.form.BuscarUsuarioForm;
+import com.miguel.formulario.service.FileStorageService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 
 import com.miguel.formulario.form.RegistroUsuarioForm;
 import com.miguel.formulario.mapper.UsuarioMapper;
 import com.miguel.formulario.model.Curso;
 import com.miguel.formulario.model.Usuario;
 import com.miguel.formulario.service.UsuarioService;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -25,9 +26,11 @@ public class UsuarioController {
 
     @Autowired
     private final UsuarioService usuarioService;
+    private final FileStorageService fileStorageService; //AGREGAMOS PARA SERVICIO DE ARCHIVOS
 
-    public UsuarioController(UsuarioService usuarioService) {
+    public UsuarioController(UsuarioService usuarioService, FileStorageService fileStorageService) {
         this.usuarioService = usuarioService;
+        this.fileStorageService = fileStorageService;
     }
 
     @GetMapping("/")
@@ -44,8 +47,8 @@ public class UsuarioController {
 
     @PostMapping("/registro")
     public String procesarFormulario(@Valid @ModelAttribute("usuario") RegistroUsuarioForm registroForm,
-                                     BindingResult bindingResult, Model model,
-                                     RedirectAttributes redirectAttributes) {
+                                     BindingResult bindingResult, @RequestParam("foto") MultipartFile foto,
+                                     Model model, RedirectAttributes redirectAttributes) {
         //COMPROBAMOS SI HAY ERRORES DE VALIDACION
         if (bindingResult.hasErrors()) {
             model.addAttribute("listaCursos", usuarioService.obtenerCursos());
@@ -54,6 +57,12 @@ public class UsuarioController {
 
         Curso curso=usuarioService.obtenerCursoPorId(registroForm.getCursoId());
         Usuario usuario=UsuarioMapper.toUsuario(registroForm,curso); //NEED EXPLICACION
+
+        if (!foto.isEmpty()) {
+            String nombreGuardado = fileStorageService.store(foto);
+            usuario.setFotoNombre(nombreGuardado);
+        }
+
         usuarioService.guardar(usuario);
         model.addAttribute("usuario", usuario);
         return "registroResultado";
@@ -85,6 +94,8 @@ public class UsuarioController {
         form.setEstadoCivil(usuarioExistente.getEstadoCivil());
         form.setCursoId(usuarioExistente.getCursoId());
         form.setAcepto(usuarioExistente.isAcepto());
+        form.setFoto(usuarioExistente.getFoto());
+        form.setFotoNombre(usuarioExistente.getFotoNombre());
         model.addAttribute("usuario", form);
         model.addAttribute("listaCursos", usuarioService.obtenerCursos());
         return "registroForm";
@@ -104,5 +115,12 @@ public class UsuarioController {
     @ModelAttribute("filtro")
     public BuscarUsuarioForm cargarFiltroBucar() {
         return new BuscarUsuarioForm();
+    }
+
+    @GetMapping("/files/{filename:.+}")
+    @ResponseBody
+    public ResponseEntity<Resource> serveFile(@PathVariable String filename) {
+        Resource file = fileStorageService.loadAsResource(filename);
+        return ResponseEntity.ok().body(file);
     }
 }

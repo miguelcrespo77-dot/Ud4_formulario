@@ -13,7 +13,11 @@
     <p><strong>Género:</strong><span th:text="${usuario.genero}"></span></p>
     <p><strong>Estado Civil:</strong><span th:text="${usuario.estadoCivil}"></span></p>
     <p><strong>Curso:</strong><span th:text="${usuario.cursoNombre}"></span></p>
-    <p><strong>Acepta condiciones:</strong><span th:text="${usuario.acepto}"></span></p>
+    <p><strong>Acepta condiciones:</strong><span th:text="${usuario.acepto ? 'Si' : 'No'}"></span></p>
+    <p><strong>Foto:</strong></p>
+    <img th:if="${usuario.fotoNombre != null}"
+         th:src="@{'/files/' + ${usuario.fotoNombre}}"
+         width="120px"/>
 
     <br/>
 

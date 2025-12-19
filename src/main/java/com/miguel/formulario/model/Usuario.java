@@ -1,5 +1,7 @@
 package com.miguel.formulario.model;
 
+import org.springframework.web.multipart.MultipartFile;
+
 import java.time.LocalDate;
 
 public class Usuario {
@@ -13,7 +15,10 @@ public class Usuario {
     private Long cursoId;
     private String cursoNombre;
     private boolean acepto;
-    
+    private String fotoNombre;
+    private MultipartFile foto;
+
+
     public Long getId() {
         return id;
     }
@@ -73,6 +78,16 @@ public class Usuario {
     }
     public void setAcepto(boolean acepto) {
         this.acepto = acepto;
+    }
+    public String getFotoNombre() { return fotoNombre; }
+    public void setFotoNombre(String fotoNombre) { this.fotoNombre = fotoNombre; }
+
+    public MultipartFile getFoto() {
+        return foto;
+    }
+
+    public void setFoto(MultipartFile foto) {
+        this.foto = foto;
     }
 
 }

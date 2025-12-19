@@ -6,6 +6,7 @@ import java.time.LocalDate;
 
 import com.miguel.formulario.model.EstadoCivil;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.web.multipart.MultipartFile;
 
 public class RegistroUsuarioForm {
     private Long id;
@@ -29,6 +30,8 @@ public class RegistroUsuarioForm {
     private Long cursoId;
     @AssertTrue(message = "Debe aceptar los terminos y condiciones")
     private boolean acepto;
+    private MultipartFile foto;
+    private String fotoNombre;
     
     public String getNombre() {
         return nombre;
@@ -76,4 +79,14 @@ public class RegistroUsuarioForm {
     }
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
+    public MultipartFile getFoto() { return foto; }
+    public void setFoto(MultipartFile foto) { this.foto = foto; }
+
+    public String getFotoNombre() {
+        return fotoNombre;
+    }
+
+    public void setFotoNombre(String fotoNombre) {
+        this.fotoNombre = fotoNombre;
+    }
 }

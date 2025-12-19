@@ -17,6 +17,8 @@
                 <th>Estado Civil</th>
                 <th>Curso</th>
                 <th>Acepta condiciones</th>
+                <!--INCORPORAMOS UNA COLUMNA PARA MOSTRAR LA FOTO DEL USUARIO-->
+                <th>Foto</th>
             </tr>
         </thead>
         <tbody>
@@ -27,7 +29,10 @@
                 <td th:text="${usuario.genero}"></td>
                 <td th:text="${usuario.estadoCivil}"></td>
                 <td th:text="${usuario.cursoNombre}"></td>
-                <td th:text="${usuario.acepto}"></td>
+                <!--CAMBIAMOS TRUE POR SI Y FALSE POR NO-->
+                <td th:text="${usuario.acepto ? 'Si' : 'No'}"></td>
+                <!--INCORPORAMOS UNA COLUMNA PARA MOSTRAR LA FOTO DEL USUARIO-->
+                <td><img th:src="@{'/files/' + ${usuario.fotoNombre}}" width="120px"/></td>
                 <!--INCORPORAMOS UN ENLACE EN LA TABLA PARA EDITAR EL USUARIO-->
                 <td>
                     <a th:href="@{/editar/{id} (id=${usuario.id})}">Editar</a>
